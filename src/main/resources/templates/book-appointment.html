@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Appointment</title>
+</head>
+<body>
+<h2>Book Appointment</h2>
+<form th:action="@{'/patient/book-appointment/' + ${patient.id}}" method="post" th:object="${appointment}">
+    <label>Disease/Specialization:</label>
+    <input type="text" name="specialization" placeholder="e.g. Cardiologist" required>
+    <br>
+    <label>Date:</label>
+    <input type="date" th:field="*{appointmentDate}" required>
+    <br>
+    <button type="submit">Book</button>
+</form>
+</body>
+</html>

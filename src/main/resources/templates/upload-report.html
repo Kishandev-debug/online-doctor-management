@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Report</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h2>Upload Medical Report</h2>
+
+    <form th:action="@{/patient/upload-report}" method="post" enctype="multipart/form-data">
+        <label>Report Title:</label>
+        <input type="text" name="title" required><br>
+
+        <label>Upload File:</label>
+        <input type="file" name="file" required><br>
+
+        <button type="submit">Upload</button>
+    </form>
+
+    <h3>Your Reports</h3>
+    <table border="1">
+        <tr>
+            <th>Title</th>
+            <th>File</th>
+            <th>Uploaded On</th>
+        </tr>
+        <tr th:each="report : ${reports}">
+            <td th:text="${report.title}"></td>
+            <td><a th:href="@{/files/{id}(id=${report.id})}" target="_blank">Download</a></td>
+            <td th:text="${report.uploadDate}"></td>
+        </tr>
+    </table>
+
+    <br>
+    <a href="/patient/dashboard">⬅ Back to Dashboard</a>
+</body>
+</html>

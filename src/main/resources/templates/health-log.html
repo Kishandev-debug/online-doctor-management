@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Weekly Health Log</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h2>Weekly Health Log</h2>
+
+    <form th:action="@{/patient/health-log}" method="post" th:object="${healthLog}">
+        <label>Date:</label>
+        <input type="date" th:field="*{date}" required><br>
+
+        <label>Symptoms:</label>
+        <textarea th:field="*{symptoms}" required></textarea><br>
+
+        <label>Medications:</label>
+        <textarea th:field="*{medications}"></textarea><br>
+
+        <label>Doctor Notes (optional):</label>
+        <textarea th:field="*{doctorNotes}"></textarea><br>
+
+        <button type="submit">Save Log</button>
+    </form>
+
+    <h3>Previous Logs</h3>
+    <table border="1">
+        <tr>
+            <th>Date</th>
+            <th>Symptoms</th>
+            <th>Medications</th>
+            <th>Doctor Notes</th>
+        </tr>
+        <tr th:each="log : ${logs}">
+            <td th:text="${log.date}"></td>
+            <td th:text="${log.symptoms}"></td>
+            <td th:text="${log.medications}"></td>
+            <td th:text="${log.doctorNotes}"></td>
+        </tr>
+    </table>
+
+    <br>
+    <a href="/patient/dashboard">⬅ Back to Dashboard</a>
+</body>
+</html>

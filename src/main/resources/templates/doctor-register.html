@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Doctor Registration | Medical Connect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1000px;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .illustration-section {
+            flex: 1;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .illustration-section h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .illustration-section p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .illustration {
+            width: 100%;
+            max-width: 300px;
+            margin: 20px 0;
+        }
+        
+        .benefits {
+            text-align: left;
+            margin-top: 30px;
+            width: 100%;
+        }
+        
+        .benefits div {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .benefits i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .register-section {
+            flex: 1;
+            background: white;
+            padding: 40px;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4facfe;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-weight: 600;
+            font-size: 28px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #444;
+            font-size: 14px;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4facfe;
+        }
+        
+        .input-with-icon input {
+            padding-left: 45px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            border-color: #4facfe;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+            cursor: pointer;
+        }
+        
+        .error {
+            color: #ff4757;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .strength-meter {
+            margin-top: 8px;
+            height: 5px;
+            border-radius: 3px;
+            background: #eee;
+            overflow: hidden;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .strength-text {
+            font-size: 12px;
+            margin-top: 5px;
+            color: #777;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(79, 172, 254, 0.3);
+        }
+        
+        button:hover {
+            background: linear-gradient(135deg, #3a9cfc 0%, #00d9fe 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .message {
+            text-align: center;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .login-link a {
+            color: #4facfe;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+            
+            .illustration-section {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="illustration-section">
+            <h2>Join Our Medical Network</h2>
+            <p>Connect with patients and grow your practice with our platform</p>
+            
+            <svg class="illustration" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="250" cy="250" r="200" fill="#fff" opacity="0.2"/>
+                <circle cx="250" cy="220" r="80" fill="#fff"/>
+                <path d="M250 300a100 100 0 0 1 100 100H150a100 100 0 0 1 100-100z" fill="#fff"/>
+                <path d="M350 280a30 30 0 0 1-30 30 30 30 0 0 1-30-30M230 280a30 30 0 0 1-30 30 30 30 0 0 1-30-30" fill="none" stroke="#4facfe" stroke-width="10"/>
+                <path d="M150 150a30 30 0 0 1-30-30 30 30 0 0 1 30-30M350 150a30 30 0 0 1 30-30 30 30 0 0 1-30 30" fill="none" stroke="#fff" stroke-width="10"/>
+            </svg>
+            
+            <div class="benefits">
+                <div>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Access to thousands of patients</span>
+                </div>
+                <div>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Easy appointment management</span>
+                </div>
+                <div>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Secure medical records system</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="register-section">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i> Medical Connect
+            </div>
+            
+            <h2>Doctor Registration</h2>
+            
+            <form id="registrationForm" th:action="@{/doctor/register}" method="post" th:object="${doctor}">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user-md"></i>
+                        <input type="text" id="name" th:field="*{name}" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="error" id="nameError">Please enter a valid name (at least 3 characters)</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" th:field="*{email}" placeholder="Enter your email" required>
+                    </div>
+                    <div class="error" id="emailError">Please enter a valid email address</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-phone"></i>
+                        <input type="text" id="phone" th:field="*{phone}" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="error" id="phoneError">Please enter a valid phone number</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="specialization">Specialization</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-stethoscope"></i>
+                        <input type="text" id="specialization" th:field="*{specialization}" placeholder="e.g., Cardiologist, Pediatrician" required>
+                    </div>
+                    <div class="error" id="specializationError">Please enter your specialization</div>
+                </div>
+                
+                <!-- New Password Field -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                        <span class="password-toggle" id="passwordToggle">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    <div class="strength-meter">
+                        <div class="strength-fill" id="strengthFill"></div>
+                    </div>
+                    <div class="strength-text" id="strengthText">Password strength</div>
+                    <div class="error" id="passwordError">Password must be at least 8 characters with letters and numbers</div>
+                </div>
+                
+                <!-- Confirm Password Field -->
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                    </div>
+                    <div class="error" id="confirmPasswordError">Passwords do not match</div>
+                </div>
+                
+                <button type="submit" id="submitButton">Register Now</button>
+            </form>
+            
+            <div id="successMessage" class="message success">
+                <i class="fas fa-check-circle"></i> Registration successful! Redirecting...
+            </div>
+            
+            <div class="login-link">
+                Already have an account? <a th:href="@{/doctor/login}">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registrationForm');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const passwordToggle = document.getElementById('passwordToggle');
+            const strengthFill = document.getElementById('strengthFill');
+            const strengthText = document.getElementById('strengthText');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Toggle password visibility
+            passwordToggle.addEventListener('click', function() {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    passwordToggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                } else {
+                    passwordInput.type = 'password';
+                    passwordToggle.innerHTML = '<i class="fas fa-eye"></i>';
+                }
+            });
+            
+            // Password strength meter
+            passwordInput.addEventListener('input', function() {
+                const password = passwordInput.value;
+                let strength = 0;
+                let text = '';
+                
+                if (password.length > 0) {
+                    // Check password strength
+                    if (password.length > 5) strength += 25;
+                    if (password.length > 7) strength += 25;
+                    if (/[A-Z]/.test(password)) strength += 25;
+                    if (/[0-9]/.test(password)) strength += 25;
+                    
+                    // Update strength meter
+                    strengthFill.style.width = strength + '%';
+                    
+                    // Set color and text based on strength
+                    if (strength < 50) {
+                        strengthFill.style.background = '#ff4757';
+                        text = 'Weak password';
+                    } else if (strength < 75) {
+                        strengthFill.style.background = '#ffa502';
+                        text = 'Medium password';
+                    } else {
+                        strengthFill.style.background = '#2ed573';
+                        text = 'Strong password';
+                    }
+                } else {
+                    strengthFill.style.width = '0';
+                    text = 'Password strength';
+                }
+                
+                strengthText.textContent = text;
+                
+                // Validate password match in real-time
+                validatePasswordMatch();
+            });
+            
+            // Confirm password validation
+            confirmPasswordInput.addEventListener('input', validatePasswordMatch);
+            
+            function validatePasswordMatch() {
+                const confirmPasswordError = document.getElementById('confirmPasswordError');
+                if (passwordInput.value !== confirmPasswordInput.value) {
+                    confirmPasswordError.style.display = 'block';
+                    return false;
+                } else {
+                    confirmPasswordError.style.display = 'none';
+                    return true;
+                }
+            }
+            
+            // Form validation
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                let isValid = true;
+                
+                // Validate name
+                const name = document.getElementById('name');
+                const nameError = document.getElementById('nameError');
+                if (name.value.trim() === '' || name.value.length < 3) {
+                    nameError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    nameError.style.display = 'none';
+                }
+                
+                // Validate email
+                const email = document.getElementById('email');
+                const emailError = document.getElementById('emailError');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email.value)) {
+                    emailError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    emailError.style.display = 'none';
+                }
+                
+                // Validate phone
+                const phone = document.getElementById('phone');
+                const phoneError = document.getElementById('phoneError');
+                const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+                if (!phoneRegex.test(phone.value.replace(/\D/g, ''))) {
+                    phoneError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    phoneError.style.display = 'none';
+                }
+                
+                // Validate specialization
+                const specialization = document.getElementById('specialization');
+                const specializationError = document.getElementById('specializationError');
+                if (specialization.value.trim() === '') {
+                    specializationError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    specializationError.style.display = 'none';
+                }
+                
+                // Validate password
+                const password = document.getElementById('password');
+                const passwordError = document.getElementById('passwordError');
+                const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+                if (!passwordRegex.test(password.value)) {
+                    passwordError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    passwordError.style.display = 'none';
+                }
+                
+                // Validate password match
+                const passwordsMatch = validatePasswordMatch();
+                if (!passwordsMatch) {
+                    isValid = false;
+                }
+                
+                // If form is valid, show success message and submit after delay
+                if (isValid) {
+                    successMessage.style.display = 'block';
+                    successMessage.style.animation = 'fadeIn 0.5s ease-in-out';
+                    
+                    // Add loading state to button
+                    const submitButton = document.getElementById('submitButton');
+                    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registering...';
+                    submitButton.disabled = true;
+                    
+                    // Simulate form submission
+                    setTimeout(function() {
+                        form.submit();
+                    }, 2000);
+                }
+            });
+            
+            // Input real-time validation
+            const inputs = form.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    if (this.value.trim() !== '') {
+                        this.style.borderColor = '#4facfe';
+                    } else {
+                        this.style.borderColor = '#ddd';
+                    }
+                });
+                
+                input.addEventListener('input', function() {
+                    const errorElement = document.getElementById(this.id + 'Error');
+                    if (errorElement) {
+                        errorElement.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Add animation to form elements
+            const formGroups = document.querySelectorAll('.form-group');
+            formGroups.forEach((group, index) => {
+                group.style.animation = `fadeIn 0.5s ease-in-out ${index * 0.1}s both`;
+            });
+        });
+    </script>
+</body>
+</html>
